@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <title>Formulaire Client</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header border-bottom py-4">
+                    <h5 class="m-0 fw-bold" style="color: #5e5e67;">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        <span th:text="${client.codeClient == null ? 'Nouveau Client' : 'Modifier Client'}">Formulaire Client</span>
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/clients/save}" th:object="${client}" method="post">
+                        <input type="hidden" th:field="*{codeClient}"/>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-person me-1"></i> Nom
+                                </label>
+                                <input type="text" class="form-control form-control-lg" th:field="*{nomClient}" placeholder="Ex: Dupont" required/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-person-badge me-1"></i> Prénom
+                                </label>
+                                <input type="text" class="form-control form-control-lg" th:field="*{prenomClient}" placeholder="Ex: Jean" required/>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-geo-alt me-1"></i> Adresse
+                            </label>
+                            <input type="text" class="form-control form-control-lg" th:field="*{adresseClient}" placeholder="Ex: 123 Rue de la Paix, Paris" required/>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-telephone me-1"></i> Téléphone
+                            </label>
+                            <input type="tel" class="form-control form-control-lg" th:field="*{numTelClient}" placeholder="Ex: 06 12 34 56 78" required/>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a th:href="@{/clients}" class="btn btn-light me-md-2 px-4">
+                                <i class="bi bi-x-circle me-1"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-check-circle-fill me-1"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

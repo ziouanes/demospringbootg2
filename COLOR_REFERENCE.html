@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Reference - Banking App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #fef3f9 50%, #f0f9ff 100%);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        h2 {
+            color: #4f46e5;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 0.5rem;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .color-card {
+            border: 2px solid #e0e7ff;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .color-preview {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-info {
+            padding: 1rem;
+            background: #fafbff;
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+
+        .color-code {
+            font-family: 'Courier New', monospace;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .color-usage {
+            margin-top: 0.5rem;
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .gradient-preview {
+            height: 120px;
+        }
+
+        .button-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid transparent;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f43f5e 0%, #ef4444 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(244, 63, 94, 0.25);
+        }
+
+        .btn-light {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            color: #64748b;
+        }
+
+        code {
+            background: #f0f4ff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Banking App - Light Theme Color Palette</h1>
+        <p>Complete color reference for the redesigned banking application with soft pastels and bright colors.</p>
+
+        <h2>Primary Colors</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: #6366f1;">Primary</div>
+                <div class="color-info">
+                    <div class="color-name">Soft Indigo</div>
+                    <div class="color-code">#6366f1</div>
+                    <div class="color-usage">Main brand color, buttons, links</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #818cf8;">Primary Light</div>
+                <div class="color-info">
+                    <div class="color-name">Light Indigo</div>
+                    <div class="color-code">#818cf8</div>
+                    <div class="color-usage">Hover states, gradient ends</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #a5b4fc;">Primary Lighter</div>
+                <div class="color-info">
+                    <div class="color-name">Lighter Indigo</div>
+                    <div class="color-code">#a5b4fc</div>
+                    <div class="color-usage">Borders, subtle highlights</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Accent Colors</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: #10b981;">Success</div>
+                <div class="color-info">
+                    <div class="color-name">Fresh Green</div>
+                    <div class="color-code">#10b981</div>
+                    <div class="color-usage">Success states, deposits, positive balance</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #f43f5e;">Danger</div>
+                <div class="color-info">
+                    <div class="color-name">Rose Red</div>
+                    <div class="color-code">#f43f5e</div>
+                    <div class="color-usage">Danger states, withdrawals, delete actions</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #06b6d4;">Info</div>
+                <div class="color-info">
+                    <div class="color-name">Cyan Blue</div>
+                    <div class="color-code">#06b6d4</div>
+                    <div class="color-usage">Info states, view operations</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #f59e0b;">Warning</div>
+                <div class="color-info">
+                    <div class="color-name">Warm Amber</div>
+                    <div class="color-code">#f59e0b</div>
+                    <div class="color-usage">Warning states, important notices</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Gradients</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview gradient-preview" style="background: linear-gradient(180deg, #8b5cf6 0%, #6366f1 100%);">
+                    Sidebar
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Purple to Indigo</div>
+                    <div class="color-code">180deg, #8b5cf6 → #6366f1</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview gradient-preview" style="background: linear-gradient(135deg, #f0f4ff 0%, #fef3f9 50%, #f0f9ff 100%);">
+                    Background
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Multi-color Background</div>
+                    <div class="color-code">135deg, 3 colors + animation</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview gradient-preview" style="background: linear-gradient(135deg, #fafbff 0%, #f0f4ff 100%);">
+                    Card Header
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Light Blue Gradient</div>
+                    <div class="color-code">135deg, #fafbff → #f0f4ff</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Text Colors</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: #374151;">Primary Text</div>
+                <div class="color-info">
+                    <div class="color-name">Dark Gray</div>
+                    <div class="color-code">#374151</div>
+                    <div class="color-usage">Main text, headings</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #9ca3af;">Secondary Text</div>
+                <div class="color-info">
+                    <div class="color-name">Medium Gray</div>
+                    <div class="color-code">#9ca3af</div>
+                    <div class="color-usage">Muted text, descriptions</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #d1d5db; color: #374151;">Light Text</div>
+                <div class="color-info">
+                    <div class="color-name">Light Gray</div>
+                    <div class="color-code">#d1d5db</div>
+                    <div class="color-usage">Disabled text, placeholders</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Background & Surfaces</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: #ffffff; color: #374151; border: 2px solid #e0e7ff;">Card White</div>
+                <div class="color-info">
+                    <div class="color-name">Pure White</div>
+                    <div class="color-code">#ffffff</div>
+                    <div class="color-usage">Cards, modals, overlays</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #f0f4ff; color: #374151;">Light Background</div>
+                <div class="color-info">
+                    <div class="color-name">Very Light Blue</div>
+                    <div class="color-code">#f0f4ff</div>
+                    <div class="color-usage">Page background, input backgrounds</div>
+                </div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: #fafbff; color: #374151;">Subtle Background</div>
+                <div class="color-info">
+                    <div class="color-name">Almost White</div>
+                    <div class="color-code">#fafbff</div>
+                    <div class="color-usage">Input fields, subtle surfaces</div>
+                </div>
+            </div>
+        </div>
+
+        <h2>Button Examples</h2>
+        <div class="button-preview">
+            <button class="btn btn-primary">Primary Button</button>
+            <button class="btn btn-success">Success Button</button>
+            <button class="btn btn-danger">Danger Button</button>
+            <button class="btn btn-light">Light Button</button>
+        </div>
+
+        <h2>CSS Variables Reference</h2>
+        <pre style="background: #f0f4ff; padding: 1.5rem; border-radius: 0.75rem; overflow-x: auto; font-size: 0.9rem;">
+:root {
+    --primary-color: #6366f1;
+    --primary-light: #818cf8;
+    --primary-lighter: #a5b4fc;
+    --secondary-color: #f0f4ff;
+    --accent-color: #10b981;
+    --accent-warm: #f59e0b;
+    --text-primary: #374151;
+    --text-secondary: #9ca3af;
+    --text-light: #d1d5db;
+    --border-color: #e0e7ff;
+    --card-bg: #ffffff;
+}</pre>
+
+        <h2>Usage Tips</h2>
+        <ul style="line-height: 2; color: #374151;">
+            <li>Use <code>var(--primary-color)</code> for consistent theming</li>
+            <li>All gradients use 135deg or 180deg angles</li>
+            <li>Buttons have 2px borders and 0.75rem border-radius</li>
+            <li>Cards use 1rem border-radius with subtle shadows</li>
+            <li>Hover states add transform and enhanced shadows</li>
+            <li>Background has animated gradient (15s duration)</li>
+        </ul>
+
+        <p style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #e0e7ff; color: #9ca3af; text-align: center;">
+            <strong>Banking Application - Light Theme</strong><br>
+            Generated on February 28, 2026
+        </p>
+    </div>
+</body>
+</html>
+

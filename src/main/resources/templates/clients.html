@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <title>Liste des Clients</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0" style="color: #5e5e67;">
+            <i class="bi bi-people-fill me-2"></i> Liste des Clients
+        </h2>
+        <a th:href="@{/clients/new}" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i> Nouveau Client
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header py-3 border-bottom-0">
+            <h6 class="m-0 fw-bold" style="color: #5e5e67;">
+                <i class="bi bi-grid-fill me-2"></i> Clients Enregistrés
+            </h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th class="border-top-0"><i class="bi bi-hash me-1"></i> ID</th>
+                        <th class="border-top-0"><i class="bi bi-person me-1"></i> Nom</th>
+                        <th class="border-top-0"><i class="bi bi-person-badge me-1"></i> Prénom</th>
+                        <th class="border-top-0"><i class="bi bi-geo-alt me-1"></i> Adresse</th>
+                        <th class="border-top-0"><i class="bi bi-telephone me-1"></i> Téléphone</th>
+                        <th class="border-top-0 text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${clients}">
+                        <td>
+                            <span class="badge" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #4f46e5; font-weight: 600;" th:text="${c.codeClient}"></span>
+                        </td>
+                        <td class="fw-semibold" style="color: #374151;" th:text="${c.nomClient}"></td>
+                        <td style="color: #6b7280;" th:text="${c.prenomClient}"></td>
+                        <td class="small" style="color: #9ca3af;" th:text="${c.adresseClient}"></td>
+                        <td class="small" style="color: #9ca3af;" th:text="${c.numTelClient}"></td>
+                        <td class="text-end">
+                            <a th:href="@{/clients/edit/{id}(id=${c.codeClient})}" class="btn btn-outline-primary btn-sm me-1" title="Éditer">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a th:href="@{/clients/delete/{id}(id=${c.codeClient})}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce client ?')" title="Supprimer">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clients)}">
+                        <td colspan="6" class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #d1d5db;"></i>
+                            <p class="text-muted mt-2">Aucun client trouvé.</p>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

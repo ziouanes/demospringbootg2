@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <title>Liste des Comptes</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 mb-0" style="color: #5e5e67;">
+            <i class="bi bi-wallet-fill me-2"></i> Liste des Comptes
+        </h2>
+        <a th:href="@{/comptes/new}" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i> Nouveau Compte
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header py-3 border-bottom-0">
+            <h6 class="m-0 fw-bold" style="color: #5e5e67;">
+                <i class="bi bi-bank me-2"></i> Comptes Bancaires
+            </h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th class="border-top-0"><i class="bi bi-credit-card me-1"></i> Numéro</th>
+                        <th class="border-top-0"><i class="bi bi-calendar-event me-1"></i> Date Création</th>
+                        <th class="border-top-0"><i class="bi bi-cash-stack me-1"></i> Solde</th>
+                        <th class="border-top-0"><i class="bi bi-person-circle me-1"></i> Client</th>
+                        <th class="border-top-0 text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${comptes}">
+                        <td>
+                            <span class="badge" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #4f46e5; font-weight: 600;" th:text="${c.numCompte}"></span>
+                        </td>
+                        <td class="small" style="color: #9ca3af;" th:text="${#dates.format(c.dateCreation, 'dd/MM/yyyy')}"></td>
+                        <td>
+                            <span class="fw-bold" style="color: #059669; font-size: 1.05rem;" th:text="${#numbers.formatDecimal(c.solde, 0, 'COMMA', 2, 'POINT')}"></span>
+                        </td>
+                        <td class="fw-semibold" style="color: #374151;" th:text="${c.client.nomClient + ' ' + c.client.prenomClient}"></td>
+                        <td class="text-end">
+                            <a th:href="@{/operations/{id}(id=${c.numCompte})}" class="btn btn-outline-info btn-sm me-1" title="Opérations">
+                                <i class="bi bi-list-check"></i>
+                            </a>
+                            <a th:href="@{/comptes/delete/{id}(id=${c.numCompte})}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce compte ?')" title="Supprimer">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(comptes)}">
+                        <td colspan="5" class="text-center py-5">
+                            <i class="bi bi-wallet2" style="font-size: 3rem; color: #d1d5db;"></i>
+                            <p class="text-muted mt-2">Aucun compte trouvé.</p>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
