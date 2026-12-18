@@ -1,179 +1,96 @@
-# 🏦 Banking Application - Spring Boot
+# Banking Management App (Spring Boot)
 
-A modern banking management system built with Spring Boot, JPA, Thymeleaf, and MySQL.
+A server-rendered banking management web application built with Spring Boot, Spring Data JPA, Thymeleaf and MySQL. It lets you manage clients, their bank accounts and the deposit/withdrawal operations on those accounts. The user interface is in French.
 
-## ✨ Features
+## Features
 
-- **Client Management**: Create, view, edit, and delete bank clients
-- **Account Management**: Manage bank accounts with real-time balance tracking
-- **Operations**: Support for deposits (VERSEMENT) and withdrawals (RETRAIT)
-- **Responsive UI**: Modern, clean interface with Bootstrap 5
-- **French Localization**: Full French language support with proper number formatting
+- **Client management**: list, create, edit and delete clients (last name, first name, address, phone number).
+- **Account management**: list accounts, create an account linked to an existing client (the creation date is set automatically) and delete accounts.
+- **Operations per account**: view the operation history of an account and record new operations:
+  - `VERSEMENT` (deposit) adds the amount to the account balance.
+  - `RETRAIT` (withdrawal) subtracts the amount, and is rejected when the balance is insufficient.
+- Delete confirmations for clients and accounts.
+- Bootstrap 5 interface with Bootstrap Icons, a shared Thymeleaf layout and small UI effects (button ripple, row animations).
+- Fixed `fr-FR` locale for dates and number formatting.
 
-## 🛠️ Technologies
+## Tech Stack
 
-- **Backend**: Spring Boot 3.2.4
-- **Database**: MySQL 8.0
-- **ORM**: Spring Data JPA / Hibernate
-- **Template Engine**: Thymeleaf
-- **Frontend**: Bootstrap 5, Bootstrap Icons
-- **Build Tool**: Maven
-- **Java Version**: 21
+- Java 21
+- Spring Boot 3.2.4 (Web, Data JPA, Thymeleaf, DevTools)
+- Thymeleaf Layout Dialect
+- Hibernate / JPA
+- MySQL (MySQL Connector/J)
+- Lombok
+- Bootstrap 5.3 and Bootstrap Icons (loaded from a CDN)
+- Maven (Maven Wrapper included)
 
-## 📋 Prerequisites
+## Project Structure
 
-- JDK 21 or higher
-- MySQL 8.0 or higher
-- Maven 3.6+
+```
+src/main/java/org/o7planning/demospringbootg2/
+├── entities/        # JPA entities: Client, Compte (account), Operation
+├── repositories/    # Spring Data JPA repositories
+├── web/             # MVC controllers: Home, Client, Compte, Operation
+└── Demospringbootg2Application.java
+src/main/resources/
+├── templates/       # Thymeleaf views: layout, clients, formClient, comptes, formCompte, operations
+├── static/          # css/style.css, js/light-effects.js
+└── application.properties
+```
 
-## 🚀 Getting Started
+### Data Model
 
-### 1. Clone the Repository
+- `Client`: `codeClient`, `nomClient`, `prenomClient`, `adresseClient`, `numTelClient`; one client has many accounts.
+- `Compte`: `numCompte` (account number, entered manually), `dateCreation`, `solde` (balance); belongs to one client and has many operations.
+- `Operation`: `codeOperation`, `dateOperation`, `typeOperation` (`VERSEMENT` or `RETRAIT`), `montant` (amount); belongs to one account.
+
+## Getting Started
+
+### Prerequisites
+
+- JDK 21
+- A running MySQL server
+- Maven 3.6+ (or use the included `mvnw` wrapper)
+
+### Configuration
+
+Edit `src/main/resources/application.properties` and set the datasource URL, username and password for your MySQL server. The default URL points to a `banque_db` database on `localhost` port `3307` and uses `createDatabaseIfNotExist=true`, so the database is created automatically. Tables are created and updated by Hibernate (`spring.jpa.hibernate.ddl-auto=update`).
+
+### Run
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/demospringbootg2.git
-cd demospringbootg2
+./mvnw spring-boot:run
 ```
 
-### 2. Configure Database
-
-Create a MySQL database or let the application create it automatically:
-
-```sql
-CREATE DATABASE banque_db;
-```
-
-Update `src/main/resources/application.properties` if needed:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3307/banque_db?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=root
-```
-
-### 3. Build the Project
+Or build and run the JAR:
 
 ```bash
-mvn clean install
-```
-
-### 4. Run the Application
-
-```bash
-mvn spring-boot:run
-```
-
-Or run the JAR file:
-
-```bash
+./mvnw clean package
 java -jar target/demospringbootg2-0.0.1-SNAPSHOT.jar
 ```
 
-### 5. Access the Application
+The application starts on `http://localhost:8080`.
 
-Open your browser and navigate to:
-```
-http://localhost:8080
-```
+## Usage
 
-## 📁 Project Structure
+| Route | Description |
+| --- | --- |
+| `GET /` | Redirects to the client list |
+| `GET /clients` | List all clients |
+| `GET /clients/new` | New client form |
+| `GET /clients/edit/{id}` | Edit a client |
+| `POST /clients/save` | Create or update a client |
+| `GET /clients/delete/{id}` | Delete a client |
+| `GET /comptes` | List all accounts |
+| `GET /comptes/new` | New account form (choose the owning client) |
+| `POST /comptes/save` | Create an account |
+| `GET /comptes/delete/{id}` | Delete an account |
+| `GET /operations/{numCompte}` | Account details and operation history |
+| `POST /operations/save` | Record a deposit or withdrawal (`numCompte`, `typeOperation`, `montant`) |
 
-```
-demospringbootg2/
-├── src/
-│   ├── main/
-│   │   ├── java/org/o7planning/demospringbootg2/
-│   │   │   ├── entities/
-│   │   │   │   ├── Client.java
-│   │   │   │   ├── Compte.java
-│   │   │   │   └── Operation.java
-│   │   │   ├── repositories/
-│   │   │   │   ├── ClientRepository.java
-│   │   │   │   ├── CompteRepository.java
-│   │   │   │   └── OperationRepository.java
-│   │   │   ├── web/
-│   │   │   │   ├── ClientController.java
-│   │   │   │   ├── CompteController.java
-│   │   │   │   ├── HomeController.java
-│   │   │   │   └── OperationController.java
-│   │   │   └── Demospringbootg2Application.java
-│   │   └── resources/
-│   │       ├── templates/
-│   │       │   ├── clients.html
-│   │       │   ├── comptes.html
-│   │       │   ├── formClient.html
-│   │       │   ├── formCompte.html
-│   │       │   ├── layout.html
-│   │       │   └── operations.html
-│   │       ├── static/
-│   │       │   ├── css/style.css
-│   │       │   └── js/light-effects.js
-│   │       └── application.properties
-├── pom.xml
-└── README.md
-```
+If a withdrawal exceeds the balance, you are redirected back to the account page with `?error=insufficient_funds`.
 
-## 🎯 Key Features Explained
+## Troubleshooting
 
-### Client Management
-- View all registered clients
-- Add new clients with personal information
-- Edit existing client details
-- Delete clients (with confirmation)
-
-### Account Management
-- Create bank accounts linked to clients
-- View account details and balances
-- Real-time balance updates
-- Account deletion with safety checks
-
-### Operations
-- **Deposits (VERSEMENT)**: Add money to accounts
-- **Withdrawals (RETRAIT)**: Remove money from accounts
-- Insufficient funds protection
-- Complete transaction history
-- Color-coded operations (green for deposits, red for withdrawals)
-
-## 🔧 Configuration
-
-### Database Configuration
-Edit `application.properties`:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3307/banque_db
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-```
-
-### Locale Configuration
-The application is configured for French (France) locale with standard numerals:
-```properties
-spring.web.locale=fr_FR
-```
-
-## 🐛 Troubleshooting
-
-### Port Already in Use
-If port 8080 is already in use, change it in `application.properties`:
-```properties
-server.port=8081
-```
-
-### Database Connection Issues
-- Ensure MySQL is running
-- Verify database credentials
-- Check if the port is correct (default: 3306, project uses: 3307)
-
-## 📝 License
-
-This project is for educational purposes.
-
-## 👨‍💻 Author
-
-Developed as a Spring Boot demonstration project.
-
-## 🙏 Acknowledgments
-
-- Spring Boot team for the excellent framework
-- Bootstrap team for the UI components
-- Thymeleaf team for the template engine
-
+- **Port 8080 already in use**: add `server.port=8081` (or another free port) to `application.properties`.
+- **Cannot connect to the database**: make sure MySQL is running and that the host, port and credentials in `application.properties` match your server.
